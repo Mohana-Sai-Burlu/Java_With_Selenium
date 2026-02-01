@@ -1,0 +1,1377 @@
+
+
+Advanced Java:
+==============
+static keyword:
+--------------
+• Static variables/ blocks are loaded into memory when their class is first loaded into the Java Virtual Machine (JVM).
+• Static variables, methods does not belong to any of the object.
+• static methods can access only static variables and static methods.
+• static blocks are executed when the class is getting loaded to the memory 
+  and before creating object.
+• static blocks are executed only for one time.
+• static blocks are used to initialize the static variables.
+
+Relationships:
+--------------
+1. is-a - Inheritance
+2. has-a - Aggregation
+3. uses - Association
+
+Inheritance
+----------
+Employee 
+PartTimeEmp is-a Employee
+FullTimeEmp is-a Employee
+ 
+Aggregation - Tight coupling
+------------
+Employee has-a Address
+Department has-a Faculty
+Library has-a Books
+
+Association: - Loos Coupling
+----------
+Employee uses Library
+driver uses car
+
+
+Inheritance: 
+------------
+- is-a relationship
+- Acquiring the properties and behaviors of one class to another class 
+- Deriving the new class from the existing class
+
+Existing class- Parent/Base/Super class
+New class     - Child/Derived/Sub class
+
+- Keyword: extends
+
+class Parent{
+ private,public,default,protected
+}
+
+class Child extends Parent{
+Parent class can extend public,default,protected members
++ its own members
+}
+
+
+super - is a keyword which is used to access parent class members.
+
+Aggregation:
+-------------
+Has-a Relationship
+
+Whenever the reference variable of one class will become the member of another class- Then there will be an Aggregation relationship is established
+
+
+class Address{
+String doorNo;
+String street;
+String place;
+long pincode;
+}
+
+class Customer{
+String custName;
+String custId;
+Address address;   //Aggregation 
+}
+
+
+
+Association: When the reference variable of one class can be used as a parameter to one of the method in the other class.
+
+
+
+Polymorphism :
+--------------
+- It’s a Greek word
+- the word "poly" means 'many'
+- the word "morphs" means 'forms'
+- 'many forms'
+- Polymorphism allows us to perform a single action in different ways.
+
+- Polymorphism is the ability of an object to take different forms, i.e., a single action that can be performed in different ways. So, polymorphism means many forms.
+
+Polymorphism is of two types:
+-----------------------------
+1. Static polymorphism - Compile time polymorphism - Method overloading
+2. Dynamic polymorphism - Runtime Polymorphism
+
+- Polymorphism that gets resolved during "compile time" is known as static polymorphism or compile time polymorphism. 
+- This polymorphism is achieved using overloading of the methods in the same 
+  class, called as Method overloading.
+
+Method overloading allows the programmer to have multiple methods with the same name in the same class, but differing in their signature.
+
+Signature can differ by:
+------------------------
+- the number of parameters
+- the data type of parameters
+- the order of the parameters
+
+
+
+public void Add()
+public void Add(int a)
+public void Add(int a, int b)
+public void Add(float a, float b)
+public void Add(float a, int b)
+public void Add(int a, float b)
+
+
+
+Benefits of Method Overloading in Java
+
+1. Improves Readability & Maintainability:
+Instead of using different method names for similar tasks (e.g., addInt(), addFloat()), overloading allows using a single method name (add()) with different parameters.
+
+2.Increases Code Reusability: 
+You don’t need to write multiple methods with different names for the same functionality. Just overload one method with different parameter variations.
+
+3.Reduces Complexity: 
+Users don’t need to remember multiple method names for the same operation; they just call the method with different arguments.
+
+4. Enhances Performance:
+Overloaded methods help in optimizing memory usage since the same method name can be used with different signatures, reducing redundancy.
+
+5.Supports Compile-Time Polymorphism: 
+Overloading is an example of static (compile-time) polymorphism, allowing Java to determine which method to call at compile-time, leading to efficient execution.
+
+
+Dynamic Polymorphism:
+--------------------
+-Polymorphism can also be achieved at runtime. Such type of polymorphism is known as dynamic polymorphism. 
+
+This type of polymorphism is achieved using overriding the parent method in the child class, called as Method Overriding.
+
+Overriding feature allows the programmer to have a different implementation of parent methods with the same signature in the child classes. Such parent methods are said to be overridden.
+
+---> When we override a method in the child class, it should have the same signature as that of the parent class.
+
+---> The method should not have a weaker access modifier.
+
+---> Private methods are not overridden.
+
+---> Static methods are not overridden. They will be called based on the type 
+     of reference used.
+
+---> final methods can not be overridden.
+
+Only the overridden methods can be called using the parent class reference. Any new method created in the child class will not be accessible using the parent class reference. 
+
+The version of the method that will be called is determined by the object, and this decision is taken at runtime. This is called Dynamic binding.
+
+class Parent{
+public void display(){
+------
+}
+
+class Child extends Parent{
+@Override
+public void display(){
+------
+}
+
+
+}
+
+
+}
+
+final: 
+------
+its a keyword
+
+1. final variable- Cannot reinitialize
+2. final method - cannot overridden
+3. final class - cannot extend 
+
+
+
+
+
+Abstract class:
+---------------	
+Data abstraction is the process of hiding certain details / internal details and showing only essential information to the user.
+
+In Java, abstraction is achieved by interfaces and abstract classes. We can achieve 100% abstraction using interfaces.
+
+Concrete method:
+Methods having both method header and method body
+1. Method header -> access, return type, name, parameters
+2. Method body { }
+
+Abstract method: 
+Methods having only the method header.
+An abstract method is a method without any definition, i.e., the body. The signature of an abstract method must be preceded by the abstract keyword.
+
+public abstract double payBill(double totalPrice);
+
+Abstract keyword is used with the class also. Any class extending this abstract class must provide the implementation of the abstract methods.
+
+2) An abstract class is a class which is incomplete and cannot be instantiated. 
+
+abstract public class Customer {
+	abstract methods and non-abstract methods
+
+}
+
+* An abstract class encapsulates the common behaviors of all its child classes with the help of abstract methods
+
+* Concrete (non-abstract) classes which extend an abstract class must implement all the abstract methods. Otherwise, they should be made abstract as well.
+
+* If a class contains at least one abstract method, the class should be abstract.
+
+* A class can be made abstract even without any abstract methods.
+
+Note:
+-----
+abstract classes enforce inheritance (since they can’t be instantiated)
+
+and
+
+abstract methods enforce overriding (since they are incomplete with no implementation)
+
+abstract class parent{
+
+abstract method1();
+}
+
+class child extends parent{
+method1(){
+}
+
+}
+
+class grandchild extends child{
+
+
+}
+
+
+
+
+Abstraction:
+--------------
+by using abstract classes and interfaces
+
+
+public void Display("Arun");
+public void Display(String name){
+  syso("My name is "+name);
+}
+
+Concrete method: Both header and the body
+Method header+ Method body
+header- Access specifier, return type, name of the method, parameters
+
+Abstract method: 
+Having only the header
+
+
+abstract class:
+can have concrete methods and abstract methods
+
+
+
+Interface:
+----------
+-interface is a keyword
+- is a collection of abstract methods
+- can also have default/static methods - from Java 1.8
+- Like abstract class, interfaces can't be instantiated. (Not able to create   the object
+- by default the variables inside the interface are public, static and final.
+- By default all the methods are public and abstract in nature.
+- interface to interface - extends
+- interface to class - implements
+
+
+
+interface Demo{
+ public static final int a=100;  //public, static, final
+ display();
+
+
+}
+
+Exception Handling:
+-------------------
+
+compilation Error: Syntax mistakes
+
+Runtime error: - Unchecked Exception
+1.ArrayIndexOutOfBoundException()
+int a[]={10,34,56};
+syso(a[4]);
+
+2. ArithemeticException
+   int num=100
+   int res=num/0;
+
+
+3.NullPointerException
+String name="";
+syso(name.length());
+
+
+2types in Exception:
+1. Checked Exception - Compile time
+2. Unchecked Exception - Runtime 
+
+
+Keywords:
+---------
+try
+catch
+finally
+throw
+throws
+
+
+try{
+
+}
+
+catch()
+
+Regular Expression: (RegEx)
+--------------------
+Used for string pattern matching
+
++91-9876543210
+
+DOB: 06-12-2026
+1-31/1-12/1908
+
+Email: aruna_j@infosys.om
+
+String RegEx= "Hello..";
+Hello -> String literal
+. -> Meta character - Special meaning - 
+     single any character
+     
+* -> Quantifier - occurrence of a character
+     -Zero or more times
+
+String pattern="Hello)<";
+
+pattern.matches(regEx) -> true/false
+
+
+Regular Expression: 
+====================
+Regular Expression or RegEx is used for Pattern matching or String matching.
+
+•Regular expressions are most widely used for validating details entered    in a form like name, mobile number, email id, etc. before storing them in the database.
+•The regex API is distributed under the java.util.regex package and provides classes to work with regular expressions.
+•This regex API is used by the String class in 4 methods:
+matches(), split(), replaceFirst(), replaceAll()
+
+--> Various symbols and characters are used to form regular expressions.
+
+Hello.*
+ 
+Hello – is a Literals are the regular characters.
+. – Meta characters are reserved characters which have a special meaning 
+    in the expression. 
+*  - Quantifier are the meta characters that specifies the frequency of 
+     occurrence of a character. 
+
+This regex will match any string that starts with "Hello"
+followed by anything.
+
+Meta Character	     Description
+--------------       ------------	
+[]	        Bracket expressions create a character class to match a  
+                single character contained within the brackets. 
+                '-' can be used to specify a range.	
+		[xyz] matches 'x', 'y' or 'z'.                         
+  		[a-z] matches any letter from 'a' to 'z'.
+
+
+.	Matches any single character, except a newline. Inside a bracket 
+        expression, it becomes a literal dot(.)
+	b.t matches "bat", "bet","bRt", "b8t", etc.
+
+[^]	Matches a single character that is not within the brackets.	
+	Example:
+	[^xyz] matches 'a', '6', etc.
+
+|	"or" expression to match alternatives.	
+	bat|cat matches "bat" or "cat"
+
+()	Group expressions to form sub-expressions. 
+	Also used to capture groups.	
+	Ma(nn|tt)er matches "Matter" or "Manner".
+
+\n	Matches the nth captured sub-expression group. 
+	Groups are numbered from left to right.	
+	([a-z])\\1 matches "dd", "hh", etc...
+        ([a-z]): This part matches a single lowercase letter (a-z) and  
+                 captures it in a group.
+        \\1: This backreference refers to the first captured group. 
+             So, it matches the same character that was matched by the 
+             first group.
+Ex: () & \n:
+String pattern="AA";
+String regEx="([A-Z])\\1";
+System.out.println(pattern.matches(regEx)); //True AB-False
+
+String pattern="AXX";
+String regEx="([A-Z])([A-Z])\\2";
+System.out.println(pattern.matches(regEx)); //True  AXA - False
+
+
+Quantifiers: 
+-------------
+Quantifier are the meta characters that specifies the frequency of occurrence of a character.
+
+Meta Character	   Description	
+--------------     ------------
+?	       Matches the preceding element zero or one time.	
+               Ba?t matches "Bat" and "Bt".
+
+*	Matches the preceding element zero or more times.	
+        10*1 matches "11","1001",etc.
+
++	Matches the preceding element one or more times.	
+        10+1 matches "101","1001",etc.
+
+{m}	Matches the preceding element exactly m times.	
+        10{4}1 matches "100001".
+
+{m,}	Matches the preceding element m or more times.	
+        10{3,}1 matches "10001", "1000001", "100000001", etc.
+
+{m,n}	Matches the preceding element Minimum m and Maximum n times.	xy{2,3}z matches "xyyz","xyyyz".
+
+Predefined Character Classes:
+-------------------------------
+Meta Character	        Description                         Alternative
+--------------          -----------			    ------------
+\w	       Alphanumeric characters and the underscores  [A-Za-z0-9_]
+\W	       Non-word characters			    [^A-Za-z0-9_]
+\d	       Digits					    [0-9]
+\D	       Non-digits				    [^0-9]
+\s	       Whitespace characters			    [\t\n\f\r]
+\S	       Non-whitespace characters	            [^\t\n\f\r]
+
+Note: 
+"\w" is a metacharacter. But '\' is an escape character in Java. Therefore, with another backslash, we have to escape it. 
+Ex: "[\\w]+" 
+
+Quantifier Examples:
+--------------------
+? => Zero or one time
+String regex = "12?3";
+String pattern = "123"; 
+System.out.println(pattern.matches(regex));
+
+* => Zero or more
+String regex = "A[1-9]*Z";
+String pattern = "A7876897Z";
+System.out.println(pattern.matches(regex));
+
++ => One or more
+String regex = "A[1-9]+Z";
+String pattern = "A1234Z";
+System.out.println(pattern.matches(regex)); //True (AZ-False)   
+                                                 
+{} => Repetition
+//String regex = "[1-9]{3}"; // Exact - 3No.s
+//String regex = "[1-9]{3,}"; // Should have 3 numbers, Max- any no.
+String regex = "[1-9]{3,5}"; // Should have 3 numbers, Max- 5No.s
+String pattern = "12345";
+System.out.println(pattern.matches(regex));//(22-False, 
+                               123456-False, 123-True, 12345- True)
+
+Predefined Character Classes Examples: 
+--------------------------------------
+[\w] = [A-Za-z0-9_] Alphanumeric characters and the underscores
+[\W] = [^A-Za-z0-9_] Non-word characters
+String regex = "[\\w]*";
+String pattern = "Arun_01";
+System.out.println(pattern.matches(regex)); //True
+
+Assignments:
+------------
+1. Mobile number start with 6/7/8/9 and the total digits =10
+String pattern="9876543210";
+System.out.println(pattern.matches("[6789][0-9]{9}"));
+
+
+2. Mobile number with the pattern 987-654-3210
+String pattern="987-654-3210";
+String regExp="[\\d]{3}-[\\d]{3}-[\\d]{4}";
+System.out.println(pattern.matches(regExp));
+
+3. Names should contain only alphabets and optional white spaces.
+For example, Tom, Tom Jerry, Tom and Jerry
+String pattern="Arun Jayshankar";
+String regEx="([A-Za-z]+\\s?)+";
+System.out.println(pattern.matches(regEx));
+
+4.Write a Java program that will validate email id based on the below requirement: 
+• Email id must start with a string and can contain numbers.
+• Email id can have “_” or “.” as a valid character. No other symbol like #, %, & ,( etc. are allowed.
+• Must contain @ symbol before the domain name.
+•	The domain name could be a combination of alphabets and numbers.
+	Some of the valid email ids:
+	Tom_Jerry@infosys.com        [a-zA-z0-9]+[_|.]?[a-zA-Z0-9]@
+	Tom1.Jerry@infosys.com
+	TomJerry1@domain.com
+	TomJerry@domain.co.in
+
+	Some of the invalid email ids:
+	Tom@Jerry@tom.com
+	Tom1&Jerry@tom.com
+	Tom*Jerry
+
+String pattern="TomJerry@domain.co.in";
+String regEx="[A-Za-z0-9]+[.|_]?[a-zA-Z0-9]+[@][a-z]+[.][a-z]+[.]? [a-z]+";
+System.out.println(pattern.matches(regEx));
+
+
+Collections:
+=============
+A collection framework is a group of classes and interfaces by which we can represent a group of objects into single entity.
+
+Why collections?
+----------------
+The array can only store a homogeneous elements/data (Same type of data)
+
+Ex: int a[] =new int[10];  
+//10 elements which is of same datatype. We cannot store string/float/double data inside object a.
+
+The problem with array:
+----------------------
+1.Array is of fixed size. In runtime we cannot increase or decrease a size
+2.We can only store the homogeneous data.
+3.Array is not using any underlying data structure concept. So, it cannot 
+  support any readymade methods. 
+  Ex: To sort an array, we don’t have a built-in function we need to write 
+      a logic for it.
+
+To overcome these problems:
+--------------------------
+==> We have "Collections" in java.
+
+Collection framework is having – ArrayList, List, hashMap, HashSet, treeSet, TreeMap, stack… so on
+
+-Using these concepts we can store a group of elements into a single entity.
+
+Difference b/w arrays and collections
+-----------------------------------------
+Arrays	                   Collections
+------                     ------------
+Fixed size	           Growable in nature. 
+                           i.e during run time we can keep on increasing  
+                           the size or decrease the size. 
+                           So, there will be no memory wastage.
+
+Stores only Homogeneous    It can hold homogeneous or heterogeneous data.
+data
+
+There are no underlying   Collections are implemented by using data
+data structures, 	  structures, means readymade methods are 
+so readymade methods 	  available.
+are not available  	 
+
+Collection Interface:
+=====================
+• Collection is an interface which comes under collections framework. 
+  This is the base/root interface.
+• Collections is a predefined class it is from java.utill package,    
+  Collections is having ‘n’ number of methods, and these methods are used 
+  to perform certain operations on the collection interface. 
+  Ex: Collections.sort(list)
+
+• Collection(I) -> the child interfaces are : 
+1.List(I)
+2.Set(I)
+3.Queue(I) 
+
+Methods of Collection interface: (root interface)
+-------------------------------------------------
+1. add(Object o) -> adding single object inside the collection 
+2. addAll(Collection c) -> group of objects added to the collection
+3. remove(Objcet o)-> remove the single object from the collection
+4. removeAll(Colllection c) -> remove all objects/group of objects  from 
+                               the collection
+5. retainAll(collection c) -> Except (Collection c) objects remove all 
+                              objects.
+6. Clear() -> clear all the object in the collection 
+7. isEmpty() – Checks a collection is empty or not
+8. size() – How many objects in the collection
+9. contains(Object ) – Particular object is present in the collection.
+10. containsAll(collection)- all the group of elements (collection) is 
+                             present or not
+11. toArray()- to covert collection into array format this returns object 
+               array.
+
+These are the methods which are available inside Collection interface. 
+Since  List, Set and Queue implements the collection, so List, Set and Queue are also having these methods.
+
+1. List Interface:
+------------------
+• List is a child interface of the collection interface. 
+  Whatever methods which are present in the collection interface are also 
+  present in the List interface. 
+• List allows duplicate values.
+• List is used when the insertion order should be preserved. 
+  (Whichever order we inserted, the same order it should maintain)
+
+Classes of list interface:
+ ArrayList 
+ LinkedList
+ Vector
+
+1. ArrayList:
+=============
+Declaring the ArrayList with Heterogeneous data:
+
+-> ArrayList al1=new ArrayList();
+		
+Declaring the ArrayList with Homogeneous data:
+if we want to store only numbers into the array list, mention the wrapper class Integer
+
+-> ArrayList<Integer> al2=new ArrayList<Integer>();
+		
+Declaring the arraylist with list interface:
+-> List al=new ArrayList();
+
+ArrayList methods:
+------------------
+->Add new elements to arrayList
+add(object):
+ al.add(100);
+ al.add("Arun");
+ al.add(45.7);
+ al.add('A');
+ al.add(true);
+ System.out.println(al); 
+ 
+-> add(index,object):
+Insert a new element to the desired position
+al.add(1, "Kiran");
+System.out.println(al); 	
+	
+-> size(): 
+To get the no.of list items
+System.out.println("No. of elements in the arraylist is "+al.size()); //5
+		
+-> remove(): 
+al.remove(1);  //Here 1 is an index
+al.remove("Arun"); //Here Arun is an object
+System.out.println(al); //[100, 45.7, A, true]
+		
+-> get():
+Retrive the specific element from the arraylist
+System.out.println(al.get(3)); //A (here 3 is an index) 
+		
+-> set(index,new vlaue): 
+Change/replace the existing value
+al.set(4, false);
+System.out.println(al); 
+		
+-> contains(): 
+To search the element in arraylist
+System.out.println(al.contains("Kiran")); //true
+System.out.println(al.contains("Arun")); //false
+
+->isEmpty()	
+To check arraylist is empty or not 
+System.out.println(al.isEmpty()); //false
+		
+ArrayList<Integer> al2=new ArrayList<Integer>();
+System.out.println(al2.isEmpty());  //true
+
+-> addAll(Collection) 
+Adding one collection into a another arraylist
+ArrayList al3=new ArrayList();
+al3.addAll(al);
+System.out.println(al3); 
+	
+->removeAll(Collection)	
+To remove all the elements from arraylist
+al3.removeAll(al);
+System.out.println("After removing: "+al3);
+	
+To read the elements from the arraylist:
+--------------------------------------
+There are 3 methods
+1. for loop:
+System.out.println("Reading data using for loop");
+for(int i=0;i<al.size();i++) {
+  System.out.println(al.get(i));
+}
+		
+2. for each loop: 
+System.out.println("Reading data using for each loop");
+for ( Object element : al) {
+  System.out.println(element);
+}
+		
+3. iterator method: 
+System.out.println("Reaing elements using iterator method");
+Iterator it=al.iterator();
+while(it.hasNext()) {
+ System.out.println(it.next());
+}
+
+
+Collections methods: 
+===================
+To sort, sort in reverse order, shuffle the arraylist we don't have direct method from the arraylist We have a method from the Collections class. Collections class will be having many number of utility methods. 
+
+-> sort -- Collections.sort()
+List<Integer> al=new ArrayList<Integer>();
+al.add(12);
+al.add(3);
+al.add(43);
+al.add(10);
+al.add(25);
+System.out.println("Before Sorting :"+al);//[12,3,43,10,25]
+	
+Collections.sort(al);
+System.out.println("After Sorting :"+al);//[3,10,12,25, 43]
+		
+		
+-> To sort in a reverse order
+Collections.sort(al,Collections.reverseOrder());
+System.out.println("Reverse order :"+al); //[43,25,12,10,3]
+		
+-> shuffle()
+Collections.shuffle(al);
+System.out.println("After shuffling: "+al); //[3,25,10,12,43]
+		
+-> max()
+   System.out.println("Max number is: "+Collections.max(al));//43         
+                                                               	
+->min()
+  System.out.println("Min number is: "+Collections.min(al));//3
+		
+-> Collections.swap(list, int i, int j)
+   System.out.println("Before swapping "+al);		Collections.swap(al, 1, 2);
+	System.out.println("After swapping "+al); //[3,10,25,12,43]
+		
+-> frequency():
+al.add(10);
+System.out.println(al); //[3, 12, 43, 25, 10, 10]
+System.out.println("No. 10 is apperaing"+Collections.frequency(al, 10));		
+
+Converting array elements into list:
+-----------------------------------
+String arr[]= {"Infosys","IBM","TCS"};
+ArrayList<String> al=new ArrayList<String>(Arrays.asList(arr));
+System.out.println(al);
+			
+2. LinkedList: 
+==============
+• LinkedList is a class which is implemented methods from List interface 
+  as well as Queue interface. 
+• Like arraylist, linkedlist can also store duplicate elements, the insertion order is preserved and also allows null values. 
+• By default linkedlist will follow the Doubly linked list data structure. 
+
+
+When to go for arraylist and the linkedlist? 
+--------------------------------------------
+ If we have more number of Retrieving(get) operation – then go for  
+  Arraylist. Because in the arraylist list of elements are stored in the 
+  form of index. 
+ Don’t prefer arraylist when you have more number of insertion 
+  and deletion. (Because shifting will be more)
+ If you are frequently adding and deleting the elements from the collection, then go for Linkedlist. 
+
+Methods which are specific to linkedlist:
+-----------------------------------------
+By default all collection methods are applicable here also. The methods which are specific to linkedlist are: 
+• addFirst(obj)
+• addLast(obj)
+• removeFirst(obj)
+• removeLast(obj)
+• getFirst()
+• getLast()
+
+
+LinkedList<String> company=new LinkedList<String>();
+company.add("Infosys");
+company.add("TCS");
+company.add("Accenture");
+System.out.println(company); //[Infosys, TCS, Accenture]
+		
+company.addFirst("Google");
+company.addLast("Amazon");
+System.out.println(company); //[Google, Infosys, TCS, Accenture, Amazon]	
+System.out.println("The first element is:"+company.getFirst());//Google 
+                                                           
+System.out.println("The last element is: "+company.getLast());  //Amazon
+                                                          
+company.removeFirst();
+company.removeLast();
+System.out.println(company); //[Infosys, TCS, Accenture]
+
+
+
+Set interface:
+===============
+• Child interface of the collection interface
+• Duplicates are not allowed.
+• Insertion order is not preserved. 
+  (In whichever way we have inserted those elements it will not maintain 
+   the same order inside the collection)
+
+Classes of set interface:
+ Hashset
+ LinkedHashSet
+ TreeSet
+
+1. HashSet: 
+===========
+• It is a child class which has been implemented from the set interface. 
+• Duplicates not allowed.
+• Insertion order is not preserved.
+• Since there will be no insertion order, there is no indexing concept.
+• Insert the elements by using the concept HashCode.
+• Searching of elements will be faster because of hashcode.
+• Heterogeneous data and nulls will be allowed. 
+• Data structure followed is Hashtable.
+
+When to go for hashset?
+• When we don’t want duplicates values
+• When more no. of search operations, then will go for hashset.
+
+Declaring the Hashset:
+-----------------------
+HashSet hs=new HashSet();
+• By default it will allocate 16 location.
+• Load factor/ Fill ratio= 0.75
+
+We can also customize the default size and the load factor like below:
+HashSet<Integer> hs=new HashSet<Integer>(100); //Hashset with 100        
+                                                 locations
+HashSet hs=new HashSet(100,(float) 0.25); //Hashset with 100 locations and 
+                                            0.25% loadfactor.
+
+Methods of HashSet:
+HashSet has no specific methods, whatever methods we have inside Set interface the same methods are implemented in the hashset.
+1. add(value) //We can only pass value we don’t have index concept 
+2. addAll(Collection)
+3. remove(value)
+4. removeAll(collection)
+5. clear() - Removing all the elements from the HashSet
+5. contains(obj)
+6. containsAll(Group of elements)
+7. isEmpty()
+
+
+Note: Sort(), Shuffling() is not possible because elements are arranged in random order.
+If you want to sort then convert the hashset into arraylist.
+
+Demo: Convert_HashSet_To_ArrayList:
+---------------------------------
+import java.util.ArrayList;
+import java.util.HashSet;
+
+public class Convert_HashSet_To_ArrayList {
+ public static void main(String[] args) {
+	HashSet<String> flower_set = new HashSet<>();
+
+	flower_set.add("tulip");
+	flower_set.add("rose");
+	flower_set.add("orchid");
+	flower_set.add("marie-gold");
+
+	// Pass hashset to arraylist constructor
+	ArrayList<String> flower_array = new ArrayList<>(flower_set);
+
+	// all elements from hashset are copied to arraylist
+	System.out.println("Elements of flower Arraylist are :");
+	System.out.println(flower_array);
+
+	// using the get method of Arraylist to get the
+	// element at index=0
+	System.out.println("Element at index 0 is : " +      
+                                     flower_array.get(0) + " ");		System.out.println(flower_array);
+  }
+}
+
+Union, Intersection, difference:
+--------------------------------
+- We don't have unionAll because of duplicate values
+
+HashSet<Integer> set1 = new HashSet<Integer>();
+set1.add(1);
+set1.add(2);
+set1.add(3);
+set1.add(4);
+set1.add(5);		
+System.out.println("HashSet-1: " + set1);
+
+HashSet<Integer> set2 = new HashSet<Integer>();
+set2.add(3);
+set2.add(4);
+set2.add(5);
+System.out.println("HashSet-2: " + set1);
+
+-> union()
+set1.addAll(set2);
+System.out.println("Union: " + set1); // Union: [1, 2, 3, 4, 5]
+
+-> intersection()
+Common elements b/w 2 sets
+set1.retainAll(set2);
+System.out.println("Intersection: " + set1);// Intersection: 
+                                                    [3, 4, 5]
+
+-> difference() 
+// Note: before executing comment the above code
+set1.removeAll(set2);
+System.out.println("Difference : " + set1); //Difference:[1, 2]
+
+
+LinkedHashSet:
+===============
+• It is a class which implements all methods inside the Set interface.
+• Whatever the methods which are implemented inside the HashSet the same 
+  methods have been implemented inside LinkedHashSet.
+• Here the duplicate elements are not allowed
+• But the insertion order is preserved.
+• Data structure followed is Hashtable and linked list.
+
+LinkedHashSet<Integer> lhs=new LinkedHashSet<Integer>();
+lhs.add(100);
+lhs.add(200);
+lhs.add(300);
+lhs.add(400);
+lhs.add(500);
+//Insertion order is preserved.
+System.out.println(lhs); //[100, 200, 300, 400, 500]
+
+TreeSet:
+=========
+• If we want to maintain the natural order of the elements then will go 
+  for treeset.
+• Treeset cannot hold duplicate elements.
+• All methods of set are supported here.
+• It depends on the compareTo() method for ordering as well as for detecting 
+  duplicates.
+• It throws a runtime exception if heterogeneous objects are inserted. 
+
+TreeSet<String> ts=new TreeSet<String>();
+ts.add("B");
+ts.add("A");
+ts.add("C");
+ts.add("C");  //Duplicates are not allowed in the set
+System.out.println(ts); //[A, B, C] - natural order is maintained
+		       //It uses its own algorithm to sort the elements in 
+                         natural order.
+
+3. Queue interface:
+=====================
+• Queue is a Child interface of the collection interface.
+• Prior to processing- FIFO  
+
+Classes of Queue interface:
+ LinkedList
+
+
+Map:
+=====
+• Map is not a child interface of collection interface. It is completely 
+  an independent type of interface.
+• In map every key is associated with some value.
+• Each key is an object and every value is an object. i.e map contains a 
+  different type of objects as a key and value pairs. 
+• Duplicate keys are not allowed, but duplicate values are allowed.
+• If we try to repeat the key, compiler will not throw any error instead 
+  the previous value will be replaced with the new value.
+
+Map interface is having 3 classes, 
+1. HashMap
+2. LinkedHashMap
+3. TreeMap
+
+When to go for Map?
+--------------------
+If we want to represent a objects in a key and value pair then will go for maps.
+
+HashMap:
+--------
+• HashMap is implemented by using Map interface. 
+• Underlying datastructure is Hashtable.
+• Insertion order is not preserved
+• The collections which are implemented using hashing technology, there 
+  the insertion order is not preserved.
+• Duplicate keys are not allowed
+• Duplicate values are allowed
+• Null key is allowed only once. Because keys are unique.
+• Null values are allowed.
+• The combination of key and value is called 1 pair/ 1 entry
+
+When to go for HashMap? 
+-------------------------
+Whenever there will be more no. of search operations. Searching will be more faster.
+Methods of HashMap class:
+1. put(key,value) – add single elements to the map 
+2. putAll(Map m) – add multiple key value
+3. get(key)  - returns the value
+4. replace(key,newValue)
+5. remove(key) – delete the value along with the key. (removes entire 
+                 pair/entry)
+6. containsKey(key) – return true/false
+7. containsValue(value) - return true/false
+8. isEmpty() - return true/false
+9. size() – to get the size
+10. clear() – clear all the entries from hashmap
+11. keyset() – Retrieve all the keys from the map. Return the set object.
+12. values()- Retrieve all the values from the map. Return the collection 
+              type.
+13. entrySet – Return all the entry set individually (both key and value).
+
+
+Methods specific to the Entry interface:
+----------------------------------------
+ To use these method we have to extract the entry set.
+1. getKey() – Return the key
+2. getValue() – Return the value   
+
+
+HashMap<Integer, String> hm = new HashMap<Integer, String>();
+
+-> put(key,value)
+hm.put(101, "David");
+hm.put(102, "John");
+hm.put(103, "Alex");
+hm.put(104, "Smith");
+hm.put(105, "Donald");
+System.out.println(hm); 
+
+hm.put(102, "Johnson");
+System.out.println(hm); 
+
+hm.put(106, "Alex");
+System.out.println(hm); 
+
+//putAll(Map)
+HashMap<Integer, String> hm1 = new HashMap<Integer, String>();
+hm1.putAll(hm);
+System.out.println("HM-1= "+hm1); //HM-1= {101=David, 102=Johnson, 103
+                                 =Alex, 104=Smith, 105=Donald, 106=Alex}
+
+-> get(key)
+System.out.println(hm.get(102)); // Johnson
+
+-> remove(key)
+hm.remove(106);
+System.out.println(hm); 
+
+-> contains(key)
+System.out.println(hm.containsKey(101));// true
+System.out.println(hm.containsKey(106));// false
+
+-> containsValue(value)
+System.out.println(hm.containsValue("Alex")); // true
+System.out.println(hm.containsValue("Arun")); // false
+
+-> isEmpty()
+System.out.println(hm.isEmpty()); // false
+
+-> keySet()
+System.out.println(hm.keySet()); // [101, 102, 103, 104, 105]as a set 
+                                          
+//for(Integer keys:hm.keySet()) {
+//System.out.println(keys);
+//}
+
+-> values()
+System.out.println(hm.values()); // [David, Johnson, Alex, Smith, Donald]              
+                                    -as a collection because of duplicate
+for (String values : hm.values()) {
+System.out.println(values);
+}
+	
+
+-> entrySet()
+System.out.println(hm.entrySet()); // [101=David, 102=Johnson, 
+                             103=Alex, 104=Smith, 105=Donald] returns all
+											
+entries as a set.
+for (Entry<Integer, String> entry : hm.entrySet()) {
+	System.out.println(entry);
+}
+
+-> Entry interface
+for (Entry<Integer, String> entry : hm.entrySet()) {
+	System.out.println(entry.getKey() + "  " + entry.getValue());
+}
+
+                                        
+
+
+
+
+Comparable vs Comparator in Java:
+=================================
+Java provides two interfaces to sort objects using data members of the class: 
+1. Comparable
+2. Comparator
+
+1. Comparable Interface:
+-----------------------
+• A comparable object is capable of comparing itself with another object.
+• The class itself must implements the java.lang.Comparable interface to 
+  compare its instances. 
+• we need to override the method compareTo() of Comparable interface. 
+
+2.Comparator Interface:
+-----------------------
+• Unlike Comparable, Comparator is external to the element type we are 
+  comparing. 
+• It’s a separate class. 
+• We create multiple separate classes (that implement Comparator) to 
+  compare by different members.
+• It invokes the compare() method to sort objects.
+
+Note:
+----
+ If sorting of objects needs to be based on natural order then use 
+   Comparable 
+ If you sorting needs to be done on attributes of different objects, 
+  then use Comparator in Java.
+
+Demo of Comparable:
+--------------------
+class Employee implements Comparable<Employee>{
+ int empNo;
+ String empNmae;
+ public Employee(int empNo, String empNmae) {
+   super();
+   this.empNo = empNo;
+   this.empNmae = empNmae;
+ }
+
+ @Override
+ public String toString() {
+   return "[empNo=" + empNo + ", empNmae=" + empNmae + "]";
+ }
+
+ @Override
+ public int compareTo(Employee otherEmpNo) {
+   return this.empNo - otherEmpNo.empNo;
+ }	
+}
+
+public class Demo1_Comparable {
+	public static void main(String[] args) {
+		ArrayList<Employee> emps=new ArrayList<Employee>();
+		emps.add(new Employee(103, "John"));
+		emps.add(new Employee(101, "David"));
+		emps.add(new Employee(102, "Alex"));
+		
+		System.out.println(emps);
+		
+		Collections.sort(emps);
+		
+		System.out.println(emps);
+	}
+}
+
+
+
+
+String Revisit:
+================
+int a=100;
+a.
+int -Integer
+
+Integer b=new Integer(a);  //Boxing
+
+
+public class StringRevisit {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+//		int a=100;
+//		//Integer b=new Integer(a); //Boxing 
+//		Integer b=a; //Auto-Boxing
+//		int c=b; //Auto-unboxing
+		
+		String name1="Arun";
+		String name2="Arun";
+		System.out.println(name1==name2);  //== ->refers the address
+		System.out.println(name1.equals(name2)); //equals() -> refers to value
+		
+		String name3=new String("Arun");
+		
+		System.out.println(name2==name3); //False
+		System.out.println(name2.equals(name3));//True
+		
+		
+		
+		String str1="Arun";
+		String str2="Jayashankar";
+		//concat()
+		System.out.println(str1.concat(str2));
+	    System.out.println(str1); //String is Immutable
+	    //str1=str1.concat(str2);
+	    //System.out.println(str1);
+		
+	    //length()
+	    System.out.println(str1.length());
+		
+//	    String str3=null;
+//	    System.out.println(str3.length()); //Error
+	    
+	    String s1="C";
+	    String s2="A";
+	    System.out.println(s1.compareTo(s2));
+	    
+	    String name4="Arun Jayashankar";
+	    String name5="arun";
+	    System.out.println(name4.equals(name5));
+	    System.out.println(name4.equalsIgnoreCase(name5));
+	    
+	    
+	    //replace()
+	    System.out.println(name4.replace("Arun", "Kiran"));
+	    
+	    //toUpperCase()  and toLowerCase()
+	    System.out.println(name4.toUpperCase());
+	    System.out.println(name4.toLowerCase());
+	    
+	    
+	    //isEmpty()
+	    System.out.println(name4.isEmpty());
+	    String name6="\n";
+	    System.out.println(name6.isEmpty());
+	    
+	   // isBlank()
+	    System.out.println(name6.isBlank());
+	    //System.out.println(name6.repeat(3));
+	    
+	    String company="Infosys mysore Campus";
+	    System.out.println(company.startsWith("IN"));
+	    System.out.println(company.endsWith("Campus"));
+	    
+		//subString()
+	    System.out.println(company.substring(8));
+	    System.out.println(company.substring(8,14));
+	    
+	    //split()
+	    String[] splitedData = company.split(" ");
+	    System.out.println(splitedData[2]);
+	    System.out.println("==================");
+	    for(String s:splitedData) {
+	    	System.out.println(s);
+	    }
+	    
+	    //indexof()
+	    System.out.println(company.indexOf("m"));
+	    
+	    String data="        Arun       ";
+	    System.out.println(data);
+	    System.out.println(data.trim());
+	    System.out.println(data.strip());
+	    System.out.println(data.stripLeading());
+	    System.out.println(data.stripTrailing());
+	    
+	    
+	    String name7="Arun";
+	    System.out.println(name7.repeat(4));
+	    
+	    String data1="Hello\nhow\nare\nyou";
+	    Stream<String> line = data1.lines();
+	    line.forEach(System.out::println);
+	    
+	    
+	    
+	}
+
+}
+
+
+
+StringBuilder class demo:
+---------------------------
+public class StringBuilder_Demo {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		StringBuilder name=new StringBuilder("Arun");
+		//append()
+		name.append(" Jayashanakar");
+		System.out.println(name);
+		//name=name.append("Jaya");
+		
+		//insert()
+		System.out.println(name.insert(17, " Mysore"));
+		
+		//System.out.println(name.reverse());
+	
+		System.out.println(name.charAt(4));
+		
+		System.out.println(name.delete(17, 24));
+		
+	}
+
+}
+
+Access Modifiers:
+====================
+
+d://Movies/Hindi/somemovie.mp4
+
+import src.package1.demo
+
+
+package package1;
+class Demo1 {
+	protected int a=100,b=200;
+	public void show() {
+		System.out.println("This is my show() method");
+	}
+	
+}
+
+class Demo2 extends Demo1{
+	public void method1() {
+		System.out.println(a);
+		show();
+	}
+}
+
+
+
+package package1;
+
+public class Demo3 extends Demo1{
+	public void dispaly() {
+		System.out.println(a);
+		System.out.println(b);
+	}
+}
+
+
+
+package package2;
+import package1.Demo1;
+import java.lang.System;
+class ChildClass extends Demo1{
+	public void dispaly() {
+		System.out.println(a);
+		System.out.println(b);
+	}
+}
+public class MainClass {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+	}
+
+}
